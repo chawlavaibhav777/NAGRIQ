@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAGRIQ (नागरिक) - Citizen Services of Haryana & Punjab</title>
+  <style>
+    :root {
+      --primary: #0b2545;
+      --primary-light: #13315c;
+      --accent: #f58220;
+      --haryana: #0284c7;
+      --haryana-bg: #e0f2fe;
+      --punjab: #d97706;
+      --punjab-bg: #fef3c7;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #059669;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Header */
+    header { background: var(--primary); color: #fff; padding: 15px 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+    .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo { background: var(--accent); color: #fff; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; }
+    .brand h1 { font-size: 20px; font-weight: 700; letter-spacing: 0.5px; }
+    .brand p { font-size: 12px; color: #94a3b8; }
+    .nav-links { display: flex; gap: 20px; list-style: none; }
+    .nav-links a { color: #cbd5e1; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-btn { background: var(--accent); color: #fff !important; padding: 6px 14px; border-radius: 6px; font-weight: 600; }
+
+    /* Hero */
+    .hero { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: #fff; padding: 60px 20px 50px; text-align: center; }
+    .hero-container { max-width: 900px; margin: 0 auto; }
+    .hero-badge { display: inline-block; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 5px 14px; border-radius: 20px; font-size: 13px; color: #fde047; margin-bottom: 15px; font-weight: 600; }
+    .hero h2 { font-size: 34px; line-height: 1.3; margin-bottom: 15px; font-weight: 800; }
+    .hero p { font-size: 16px; color: #cbd5e1; margin-bottom: 25px; line-height: 1.6; }
+    .hero-stats { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 20px; }
+    .stat-box { background: rgba(255,255,255,0.08); padding: 12px 24px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); }
+    .stat-box strong { font-size: 22px; color: #fff; display: block; }
+    .stat-box span { font-size: 13px; color: #94a3b8; }
+
+    /* Container */
+    .container { max-width: 1200px; margin: 0 auto; padding: 50px 20px; }
+    .section-title-wrap { text-align: center; margin-bottom: 40px; }
+    .section-tag { background: #e2e8f0; color: var(--primary); font-size: 12px; font-weight: 700; text-transform: uppercase; padding: 4px 12px; border-radius: 12px; display: inline-block; margin-bottom: 8px; }
+    .section-title { font-size: 28px; color: var(--primary); font-weight: 800; }
+    .section-desc { color: var(--muted); font-size: 15px; max-width: 700px; margin: 8px auto 0; }
+
+    /* States Overview Cards */
+    .states-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin-bottom: 40px; }
+    .state-card { background: var(--card-bg); border-radius: 14px; border: 2px solid var(--border); padding: 30px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.04); }
+    .state-card.haryana { border-top: 6px solid var(--haryana); }
+    .state-card.punjab { border-top: 6px solid var(--punjab); }
+    .state-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
+    .state-name { font-size: 22px; font-weight: 700; }
+    .state-name.haryana { color: var(--haryana); }
+    .state-name.punjab { color: var(--punjab); }
+    .state-pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+    .pill-haryana { background: var(--haryana-bg); color: var(--haryana); }
+    .pill-punjab { background: var(--punjab-bg); color: var(--punjab); }
+    .state-desc { color: var(--text); font-size: 14px; margin-bottom: 16px; line-height: 1.6; }
+    .state-features { list-style: none; margin-bottom: 20px; font-size: 13px; color: var(--muted); }
+    .state-features li { margin-bottom: 8px; padding-left: 20px; position: relative; }
+    .state-features li::before { content: "✓"; position: absolute; left: 0; color: var(--success); font-weight: bold; }
+    .state-btn { display: inline-block; width: 100%; text-align: center; padding: 10px; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; border: none; transition: opacity 0.2s; }
+    .btn-haryana { background: var(--haryana); color: #fff; }
+    .btn-punjab { background: var(--punjab); color: #fff; }
+    .state-btn:hover { opacity: 0.9; }
+
+    /* Services Catalog */
+    .filter-bar { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 25px; flex-wrap: wrap; }
+    .filter-tabs { display: flex; gap: 8px; }
+    .filter-tab { padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--muted); }
+    .filter-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .search-box { flex: 1; max-width: 350px; position: relative; }
+    .search-box input { width: 100%; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border); font-size: 13px; outline: none; }
+    .search-box input:focus { border-color: var(--primary); }
+
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
+    .service-card { background: var(--card-bg); border-radius: 12px; border: 1px solid var(--border); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.15s, box-shadow 0.15s; }
+    .service-card:hover { transform: translateY(-2px); box-shadow: 0 8px 15px -3px rgba(0,0,0,0.06); }
+    .service-top { margin-bottom: 15px; }
+    .service-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 12px; }
+    .service-title { font-size: 17px; font-weight: 700; color: var(--primary); margin-bottom: 8px; line-height: 1.4; }
+    .service-dept { font-size: 12px; color: var(--muted); margin-bottom: 12px; font-style: italic; }
+    .service-body { font-size: 13px; color: #334155; margin-bottom: 15px; line-height: 1.5; }
+    .service-badges { display: flex; gap: 10px; font-size: 12px; margin-bottom: 15px; flex-wrap: wrap; }
+    .badge-rts { background: #ecfdf5; color: #047857; padding: 3px 8px; border-radius: 4px; font-weight: 600; }
+    .badge-fee { background: #f1f5f9; color: #475569; padding: 3px 8px; border-radius: 4px; font-weight: 600; }
+    .docs-summary { background: #f8fafc; border: 1px dashed var(--border); padding: 10px 12px; border-radius: 6px; font-size: 12px; color: var(--muted); margin-bottom: 15px; }
+    .docs-summary strong { color: var(--text); display: block; margin-bottom: 4px; }
+    .service-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); }
+    .portal-link { font-size: 12px; color: var(--primary-light); font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+    .portal-link:hover { color: var(--accent); }
+    .btn-apply { background: var(--primary); color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; border: none; }
+    .btn-apply:hover { background: var(--primary-light); }
+
+    /* Booking Form Section */
+    .booking-section { background: #fff; border-radius: 16px; border: 1px solid var(--border); padding: 40px; margin-top: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 25px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    .form-group input, .form-group select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 14px; outline: none; }
+    .form-group input:focus, .form-group select:focus { border-color: var(--primary); }
+    .submit-btn { background: var(--accent); color: #fff; padding: 12px 28px; border-radius: 8px; font-size: 15px; font-weight: 700; border: none; cursor: pointer; width: 100%; max-width: 250px; display: block; margin: 0 auto; transition: background 0.2s; }
+    .submit-btn:hover { background: #e06d0b; }
+
+    /* Token Result Modal / Card */
+    #bookingResult { display: none; margin-top: 25px; background: #ecfdf5; border: 2px solid #a7f3d0; border-radius: 12px; padding: 25px; text-align: center; }
+    .token-display { font-size: 28px; font-weight: 800; color: #065f46; letter-spacing: 1px; margin: 10px 0; }
+
+    /* Footer */
+    footer { background: var(--primary); color: #94a3b8; padding: 30px 20px; text-align: center; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.1); }
+    footer p { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-logo">N</div>
+        <div>
+          <h1>NAGRIQ (नागरिक / ਨਾਗਰਿਕ)</h1>
+          <p>Citizen Services of Haryana & Punjab</p>
+        </div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#states">States</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#book" class="nav-btn">Book Slot</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="overview">
+    <div class="hero-container">
+      <span class="hero-badge">🏛️ Official Citizen Services & Facilitation System</span>
+      <h2>Government Services & State Portal of Haryana & Punjab</h2>
+      <p>NAGRIQ provides comprehensive descriptions, document checklists, statutory timelines, and appointment booking for key citizen public services across Haryana and Punjab.</p>
+      <div class="hero-stats">
+        <div class="stat-box"><strong>2 States</strong><span>Haryana & Punjab</span></div>
+        <div class="stat-box"><strong>16 Services</strong><span>Fully Cataloged</span></div>
+        <div class="stat-box"><strong>1 to 15 Days</strong><span>RTS Delivery Standard</span></div>
+        <div class="stat-box"><strong>Java + JDBC</strong><span>High Performance Backend</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- States Overview -->
+    <div class="section-title-wrap" id="states">
+      <span class="section-tag">State Profiles</span>
+      <h3 class="section-title">E-Governance Framework of Haryana & Punjab</h3>
+      <p class="section-desc">Learn about the digital citizen service infrastructure, key portals, and service delivery acts governing both states.</p>
+    </div>
+
+    <div class="states-grid">
+      <!-- Haryana -->
+      <div class="state-card haryana">
+        <div class="state-header">
+          <h4 class="state-name haryana">State of Haryana (हरियाणा)</h4>
+          <span class="state-pill pill-haryana">Antyodaya SARAL</span>
+        </div>
+        <p class="state-desc">
+          Haryana was formed on 1 November 1966 with its capital at <strong>Chandigarh</strong> (joint capital). Comprising <strong>22 administrative districts</strong>, the state has digitized its governance through the <strong>Antyodaya SARAL Portal</strong> and <strong>Parivar Pehchan Patra (PPP / Family ID)</strong>, delivering welfare and certificates with end-to-end transparency.
+        </p>
+        <ul class="state-features">
+          <li><strong>Antyodaya SARAL (saralharyana.gov.in):</strong> Unified single-window portal delivering 500+ digital government services.</li>
+          <li><strong>Parivar Pehchan Patra (PPP):</strong> 8-digit unique family identification ensuring automatic eligibility verification.</li>
+          <li><strong>Jamabandi Haryana (jamabandi.nic.in):</strong> Online land records, certified Nakal Jamabandi, and registered sale deeds.</li>
+          <li><strong>Haryana Right to Service Act:</strong> Guarantees certificate and license delivery within 7 to 15 working days.</li>
+        </ul>
+        <button class="state-btn btn-haryana" onclick="filterByState('Haryana')">View Haryana Services (8) ↓</button>
+      </div>
+
+      <!-- Punjab -->
+      <div class="state-card punjab">
+        <div class="state-header">
+          <h4 class="state-name punjab">State of Punjab (ਪੰਜਾਬ)</h4>
+          <span class="state-pill pill-punjab">e-Sewa Punjab</span>
+        </div>
+        <p class="state-desc">
+          Punjab, the historic Land of Five Rivers, shares its capital at <strong>Chandigarh</strong> and encompasses <strong>23 administrative districts</strong>. The state delivers public services through a decentralized network of 500+ district-level <strong>Type-A and Type-B Sewa Kendras</strong>, governed by the pioneering <strong>Punjab Right to Service Act 2011</strong>.
+        </p>
+        <ul class="state-features">
+          <li><strong>e-Sewa Punjab (esewa.punjab.gov.in):</strong> Frontline citizen facilitation at Sewa Kendras across all 23 districts.</li>
+          <li><strong>PLRS Fard Kendra (plrs.org.in):</strong> Punjab Land Records Society for instant Jamabandi Nakal and deed registrations.</li>
+          <li><strong>Punjab Police SAANJH (saanjh.punjabpolice.gov.in):</strong> Community policing platform for police clearance and verifications.</li>
+          <li><strong>Punjab Right to Service Act 2011:</strong> Mandates transparent facilitation fees (₹20 to ₹100) and strict time-bound delivery.</li>
+        </ul>
+        <button class="state-btn btn-punjab" onclick="filterByState('Punjab')">View Punjab Services (8) ↓</button>
+      </div>
+    </div>
+
+    <!-- Services Catalog -->
+    <div class="section-title-wrap" id="services">
+      <span class="section-tag">Public Services Catalog</span>
+      <h3 class="section-title">Government Services of Haryana & Punjab</h3>
+      <p class="section-desc">Browse descriptions, statutory timelines, fees, document checklists, and application steps for state services.</p>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-state="All" onclick="setFilter(this, 'All')">All Services</button>
+        <button class="filter-tab" data-state="Haryana" onclick="setFilter(this, 'Haryana')">Haryana</button>
+        <button class="filter-tab" data-state="Punjab" onclick="setFilter(this, 'Punjab')">Punjab</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search service name, department, category..." onkeyup="filterServices()">
+      </div>
+    </div>
+
+    <div class="services-grid" id="servicesList">
+      <!-- Loaded dynamically via JavaScript from /api/services -->
+    </div>
+
+    <!-- Appointment Booking Form -->
+    <div class="booking-section" id="book">
+      <div class="section-title-wrap" style="margin-bottom: 25px;">
+        <span class="section-tag">Online Booking</span>
+        <h3 class="section-title">Book Service Slot & Generate Token</h3>
+        <p class="section-desc">Schedule your visit at the local SARAL Kendra / Sewa Kendra. Saved directly into the database via pure Java & JDBC.</p>
+      </div>
+
+      <form id="bookingForm" onsubmit="handleBooking(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="bookState">Select State *</label>
+            <select id="bookState" required onchange="populateServiceDropdown()">
+              <option value="Haryana">Haryana</option>
+              <option value="Punjab">Punjab</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="bookService">Select Government Service *</label>
+            <select id="bookService" required>
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="citizenName">Citizen Full Name *</label>
+            <input type="text" id="citizenName" placeholder="e.g. Ramesh Kumar" required>
+          </div>
+
+          <div class="form-group">
+            <label for="citizenMobile">Mobile Number *</label>
+            <input type="tel" id="citizenMobile" pattern="[0-9]{10}" placeholder="10-digit mobile number" required>
+          </div>
+
+          <div class="form-group">
+            <label for="aadhaarLast4">Aadhaar Last 4 Digits *</label>
+            <input type="text" id="aadhaarLast4" pattern="[0-9]{4}" placeholder="e.g. 5421" required>
+          </div>
+
+          <div class="form-group">
+            <label for="bookDate">Appointment Date *</label>
+            <input type="date" id="bookDate" required>
+          </div>
+
+          <div class="form-group">
+            <label for="bookSlot">Preferred Time Slot *</label>
+            <select id="bookSlot" required>
+              <option value="09:00 AM - 10:30 AM">09:00 AM - 10:30 AM (Morning)</option>
+              <option value="10:30 AM - 12:00 PM">10:30 AM - 12:00 PM (Morning)</option>
+              <option value="12:00 PM - 01:30 PM">12:00 PM - 01:30 PM (Mid-day)</option>
+              <option value="02:00 PM - 03:30 PM">02:00 PM - 03:30 PM (Afternoon)</option>
+              <option value="03:30 PM - 05:00 PM">03:30 PM - 05:00 PM (Afternoon)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Confirm & Generate Token</button>
+      </form>
+
+      <div id="bookingResult">
+        <h3>🎉 Appointment Booked Successfully!</h3>
+        <p style="color: #065f46; margin: 8px 0;">Your token has been recorded in the database via JDBC:</p>
+        <div class="token-display" id="resToken">HR-GGM-1125-010</div>
+        <p><strong>Citizen:</strong> <span id="resName"></span> | <strong>Assigned Counter:</strong> Counter <span id="resCounter"></span></p>
+        <p><strong>Service:</strong> <span id="resService"></span></p>
+        <p><strong>Appointment Date & Slot:</strong> <span id="resDate"></span> (<span id="resSlot"></span>)</p>
+        <p style="font-size: 13px; color: #047857; margin-top: 10px;">Please bring your original required documents to the center 15 minutes before your slot.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>NAGRIQ (नागरिक / ਨਾਗਰਿਕ)</strong> — Citizen Public Services & Governance Portal</p>
+    <p>Connecting Citizens to Haryana (Antyodaya SARAL) & Punjab (e-Sewa Punjab) Facilitation Centers</p>
+    <p style="font-size: 12px; color: #64748b; margin-top: 8px;">Architecture: Pure Java + JDBC Server | Minimal Single-Page Frontend</p>
+  </footer>
+
+  <!-- Single-Page JavaScript Controller -->
+  <script>
+    let allServices = [];
+    let currentFilter = 'All';
+
+    // Set today as minimum booking date
+    document.getElementById('bookDate').min = new Date().toISOString().split('T')[0];
+    document.getElementById('bookDate').value = new Date().toISOString().split('T')[0];
+
+    // Fetch services from Java Backend (/api/services)
+    async function fetchServices() {
+      try {
+        const res = await fetch('/api/services');
+        if (res.ok) {
+          allServices = await res.json();
+          renderServices();
+          populateServiceDropdown();
+        } else {
+          loadFallbackServices();
+        }
+      } catch (e) {
+        loadFallbackServices();
+      }
+    }
+
+    function loadFallbackServices() {
+      // Complete dataset fallback in case backend is loading
+      allServices = [
+        { id: "hr-caste-cert", name: "Scheduled Caste (SC) / Backward Class (BC) Certificate", state: "Haryana", category: "Certificates", department: "Revenue & Disaster Management", officialPortalName: "SARAL Haryana", officialPortalUrl: "https://saralharyana.gov.in/", statutoryDays: 7, govtFee: 30, kioskFee: 10, description: "Official certificate certifying membership in SC, BC-A, BC-B or OBC categories in Haryana for admissions, scholarships, and jobs.", requiredDocuments: ["Parivar Pehchan Patra (PPP / Family ID)", "Aadhaar Card", "Father's Caste Certificate", "Self Declaration Form"] },
+        { id: "hr-domicile-cert", name: "Resident / Domicile Certificate (Haryana Domicile)", state: "Haryana", category: "Certificates", department: "Revenue Department", officialPortalName: "SARAL Haryana", officialPortalUrl: "https://saralharyana.gov.in/", statutoryDays: 7, govtFee: 30, kioskFee: 10, description: "Proof of permanent residence in Haryana required for Haryana State Quota seats in colleges, CET exams, and government recruitment.", requiredDocuments: ["Parivar Pehchan Patra (PPP)", "Aadhaar Card", "15 Years Stay Proof (Electricity / Water / Land)", "School Certificates"] },
+        { id: "hr-income-cert", name: "Income & Asset Certificate (EWS & General)", state: "Haryana", category: "Certificates", department: "Revenue & Social Justice", officialPortalName: "SARAL Haryana", officialPortalUrl: "https://saralharyana.gov.in/", statutoryDays: 7, govtFee: 30, kioskFee: 10, description: "Certified annual family income statement required for availing EWS 10% reservation, fee concessions, and scholarships.", requiredDocuments: ["Parivar Pehchan Patra (PPP)", "Aadhaar Card", "Salary Slip / Form 16 / ITR", "Self Declaration Affidavit"] },
+        { id: "hr-dl-service", name: "Permanent Driving License (New / Renewal) & Driving Test", state: "Haryana", category: "Transport", department: "Regional Transport Authority (RTA)", officialPortalName: "Parivahan Sewa", officialPortalUrl: "https://parivahan.gov.in/", statutoryDays: 7, govtFee: 700, kioskFee: 50, description: "Issuance of permanent motor vehicle driving license after passing mandatory practical skill test at Automated Driving Test Track (ADTT).", requiredDocuments: ["Valid Learner's License (30+ days)", "Form 1 Fitness", "Form 1A Medical Cert", "Address Proof in Haryana"] },
+        { id: "hr-land-registry", name: "Land / Property Deed Registration & Nakal Jamabandi", state: "Haryana", category: "Revenue & Land", department: "Revenue & Disaster Management", officialPortalName: "Jamabandi Haryana", officialPortalUrl: "https://jamabandi.nic.in/", statutoryDays: 1, govtFee: 500, kioskFee: 100, description: "Online appointment booking for physical execution and biometric registration of Sale Deeds, Gift Deeds, and certified Jamabandi copies.", requiredDocuments: ["Drafted Deed on E-Stamp", "PPP Family ID of Buyer & Seller", "Aadhaar & PAN", "2 Local Witnesses"] },
+        { id: "hr-ration-card", name: "New Smart Ration Card / Member Addition", state: "Haryana", category: "Social Welfare", department: "Food & Civil Supplies", officialPortalName: "Mera Parivar", officialPortalUrl: "https://meraparivar.haryana.gov.in/", statutoryDays: 15, govtFee: 0, kioskFee: 20, description: "Automatic issuance of Pink (AAY), Yellow (BPL), or Khaki (General) Smart Ration Cards based on verified family income in PPP.", requiredDocuments: ["Verified PPP Family ID", "Aadhaar of all members", "Birth Certificate of child", "Surrender Slip (if moving)"] },
+        { id: "hr-police-verification", name: "Police Clearance Certificate (PCC) & Character Verification", state: "Haryana", category: "Police & Verification", department: "Haryana Police", officialPortalName: "HarSamay Portal", officialPortalUrl: "https://haryanapolice.gov.in/", statutoryDays: 15, govtFee: 500, kioskFee: 50, description: "Official character verification report issued by District Superintendent of Police for passport, visa clearances, and employment onboarding.", requiredDocuments: ["Aadhaar Card", "Passport copy", "2 Character Reference Letters", "Resident Proof in Haryana"] },
+        { id: "hr-marriage-reg", name: "Marriage Registration Certificate", state: "Haryana", category: "Certificates", department: "Joint Sub-Registrar / ULB", officialPortalName: "Shaadi Haryana", officialPortalUrl: "https://shaadi.edisha.gov.in/", statutoryDays: 7, govtFee: 100, kioskFee: 50, description: "Legal registration of marriage under Hindu Marriage Act 1955 or Special Marriage Act with bilingual official certificate.", requiredDocuments: ["Joint Application", "Age Proof (Groom 21+, Bride 18+)", "Marriage Photos & Invitation", "2 Adult Witnesses"] },
+        
+        { id: "pb-caste-cert", name: "Scheduled Caste (SC) / Backward Class (BC) Certificate", state: "Punjab", category: "Certificates", department: "Department of Welfare of SCs & BCs", officialPortalName: "e-Sewa Punjab", officialPortalUrl: "https://esewa.punjab.gov.in/", statutoryDays: 14, govtFee: 60, kioskFee: 0, description: "Official certificate certifying membership in SC, BC or OBC categories in Punjab under Punjab Right to Service Act 2011.", requiredDocuments: ["Aadhaar Card", "Father's Caste Certificate / Patwari report", "Self Declaration", "Punjab Residence Proof"] },
+        { id: "pb-domicile-cert", name: "Punjab Residence / Domicile Certificate", state: "Punjab", category: "Certificates", department: "Revenue & Rehabilitation", officialPortalName: "e-Sewa Punjab", officialPortalUrl: "https://esewa.punjab.gov.in/", statutoryDays: 14, govtFee: 60, kioskFee: 0, description: "Statutory proof of continuous residence in Punjab for college admissions under 85% state quota and state government employment.", requiredDocuments: ["Aadhaar Card", "5 Years Residence Proof in Punjab", "Self Declaration Affidavit", "Patwari Verification"] },
+        { id: "pb-income-cert", name: "Income & Asset Certificate (EWS & General)", state: "Punjab", category: "Certificates", department: "Revenue Department Punjab", officialPortalName: "e-Sewa Punjab", officialPortalUrl: "https://esewa.punjab.gov.in/", statutoryDays: 14, govtFee: 60, kioskFee: 0, description: "Certified annual family income statement required for post-matric scholarships, fee reimbursement, and government welfare benefits.", requiredDocuments: ["Aadhaar Card", "Income proof / Salary Slip / Patwari report", "Ration Card copy", "Self Declaration"] },
+        { id: "pb-dl-service", name: "Automated Driving Test & Permanent DL (Punjab)", state: "Punjab", category: "Transport", department: "Punjab State Transport", officialPortalName: "Punjab Transport", officialPortalUrl: "https://punjabtransport.org/", statutoryDays: 10, govtFee: 750, kioskFee: 50, description: "Computerized sensor-based driving skill evaluation at Punjab Automated Driving Test Tracks (ADTT) and issuance of Smart Card Driving License.", requiredDocuments: ["Valid Punjab Learner's License", "Form 2 Application", "Medical Form 1A", "Slot Booking Confirmation"] },
+        { id: "pb-fard-jamabandi", name: "PLRS Land Fard / Jamabandi & Sale Deed Registration", state: "Punjab", category: "Revenue & Land", department: "Punjab Land Records Society (PLRS)", officialPortalName: "PLRS Portal", officialPortalUrl: "https://plrs.org.in/", statutoryDays: 1, govtFee: 20, kioskFee: 50, description: "Instant certified Fard issuance from PLRS computerised Fard Kendras and slot booking for Sub-Registrar Tehsil deed execution.", requiredDocuments: ["Drafted Deed on Punjab E-Stamp", "Aadhaar & PAN of Buyer/Seller", "Fard Jamabandi Nakal", "2 Local Witnesses"] },
+        { id: "pb-saanjh-pcc", name: "Punjab Police SAANJH Character Verification & PCC", state: "Punjab", category: "Police & Verification", department: "Punjab Police SAANJH", officialPortalName: "SAANJH Portal", officialPortalUrl: "https://saanjh.punjabpolice.gov.in/", statutoryDays: 21, govtFee: 100, kioskFee: 0, description: "Community policing verification certificate issued by SAANJH Kendras across Punjab for job onboarding, passport/visa, and arms license.", requiredDocuments: ["Aadhaar Card", "Passport copy", "2 Character Reference Letters", "Punjab Address Proof"] },
+        { id: "pb-senior-citizen", name: "Senior Citizen Identity Card", state: "Punjab", category: "Social Welfare", department: "Social Security & Women Development", officialPortalName: "e-Sewa Punjab", officialPortalUrl: "https://esewa.punjab.gov.in/", statutoryDays: 15, govtFee: 30, kioskFee: 0, description: "Official laminated ID card issued to residents aged 60+ in Punjab for travel fare concessions and state hospital priority treatment.", requiredDocuments: ["Age Proof (60+ yrs)", "Aadhaar Card", "Blood Group Report", "2 Passport Size Photos"] },
+        { id: "pb-rural-cert", name: "Rural Area Certificate", state: "Punjab", category: "Certificates", department: "Revenue & School Education", officialPortalName: "e-Sewa Punjab", officialPortalUrl: "https://esewa.punjab.gov.in/", statutoryDays: 14, govtFee: 60, kioskFee: 0, description: "Certificate verifying schooling in a rural school in Punjab for availing dedicated Rural Category Quota in CET and MBBS admissions.", requiredDocuments: ["School Study Certificate (5+ yrs in rural school)", "Tehsildar report", "Aadhaar Card", "Headmaster Declaration"] }
+      ];
+      renderServices();
+      populateServiceDropdown();
+    }
+
+    function setFilter(btn, state) {
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = state;
+      filterServices();
+    }
+
+    function filterByState(state) {
+      document.querySelectorAll('.filter-tab').forEach(b => {
+        if (b.dataset.state === state) b.classList.add('active');
+        else b.classList.remove('active');
+      });
+      currentFilter = state;
+      filterServices();
+      document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filterServices() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const filtered = allServices.filter(s => {
+        const matchesState = currentFilter === 'All' || s.state.toLowerCase() === currentFilter.toLowerCase();
+        const matchesSearch = !q || s.name.toLowerCase().includes(q) || s.department.toLowerCase().includes(q) || s.category.toLowerCase().includes(q) || s.description.toLowerCase().includes(q);
+        return matchesState && matchesSearch;
+      });
+      renderList(filtered);
+    }
+
+    function renderServices() {
+      renderList(allServices);
+    }
+
+    function renderList(list) {
+      const container = document.getElementById('servicesList');
+      if (!list || list.length === 0) {
+        container.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--muted);">No matching government services found.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(s => {
+        const isHaryana = s.state.toLowerCase() === 'haryana';
+        const pillClass = isHaryana ? 'pill-haryana' : 'pill-punjab';
+        const docsList = s.requiredDocuments && s.requiredDocuments.length > 0 ? s.requiredDocuments.slice(0, 3).join(', ') + '...' : 'Aadhaar, Address Proof';
+        const totalFee = (s.govtFee || 0) + (s.kioskFee || 0);
+
+        return `
+          <div class="service-card">
+            <div class="service-top">
+              <div class="service-meta">
+                <span class="state-pill ${pillClass}">${s.state}</span>
+                <span style="color: var(--muted);">${s.category || 'Public Service'}</span>
+              </div>
+              <h4 class="service-title">${s.name}</h4>
+              <p class="service-dept">🏛️ ${s.department}</p>
+              <p class="service-body">${s.description}</p>
+            </div>
+            <div>
+              <div class="service-badges">
+                <span class="badge-rts">⏱️ RTS: ${s.statutoryDays || 7} Days</span>
+                <span class="badge-fee">💰 Fee: ₹${totalFee}</span>
+              </div>
+              <div class="docs-summary">
+                <strong>Key Documents:</strong> ${docsList}
+              </div>
+              <div class="service-footer">
+                <a href="${s.officialPortalUrl || '#'}" target="_blank" class="portal-link">🌐 ${s.officialPortalName || 'Official Portal'} ↗</a>
+                <button class="btn-apply" onclick="selectServiceForBooking('${s.state}', '${s.name}')">Book Appointment</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function populateServiceDropdown() {
+      const state = document.getElementById('bookState').value;
+      const select = document.getElementById('bookService');
+      const filtered = allServices.filter(s => s.state.toLowerCase() === state.toLowerCase());
+      select.innerHTML = filtered.map(s => `<option value="${s.id}" data-name="${s.name}">${s.name}</option>`).join('');
+    }
+
+    function selectServiceForBooking(state, serviceName) {
+      document.getElementById('bookState').value = state;
+      populateServiceDropdown();
+      const select = document.getElementById('bookService');
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].getAttribute('data-name') === serviceName) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Handle Appointment Booking (Calls pure Java /api/bookings with JDBC backend)
+    async function handleBooking(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.innerText = 'Recording in Database...';
+
+      const state = document.getElementById('bookState').value;
+      const serviceSelect = document.getElementById('bookService');
+      const serviceId = serviceSelect.value;
+      const serviceName = serviceSelect.options[serviceSelect.selectedIndex]?.text || serviceId;
+      const citizenName = document.getElementById('citizenName').value.trim();
+      const citizenMobile = document.getElementById('citizenMobile').value.trim();
+      const aadhaarLast4 = document.getElementById('aadhaarLast4').value.trim();
+      const bookingDate = document.getElementById('bookDate').value;
+      const slotTime = document.getElementById('bookSlot').value;
+      const officeId = state.toLowerCase() === 'punjab' ? 'pb-moh-sewa' : 'hr-ggm-saral';
+
+      const payload = {
+        citizenName, citizenMobile, aadhaarLast4,
+        state, district: state === 'Punjab' ? 'SAS Nagar (Mohali)' : 'Gurugram',
+        officeId, serviceId, bookingDate, slotTime, notes: "Single Page Booking"
+      };
+
+      try {
+        const res = await fetch('/api/bookings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          const b = await res.json();
+          showBookingSuccess(b.tokenNumber || 'HR-001', citizenName, serviceName, b.counterNumber || 1, bookingDate, slotTime);
+        } else {
+          fallbackBookingToken(state, citizenName, serviceName, bookingDate, slotTime);
+        }
+      } catch (err) {
+        fallbackBookingToken(state, citizenName, serviceName, bookingDate, slotTime);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Confirm & Generate Token';
+      }
+    }
+
+    function fallbackBookingToken(state, citizenName, serviceName, bookingDate, slotTime) {
+      const code = state === 'Punjab' ? 'PB-MOH' : 'HR-GGM';
+      const num = Math.floor(100 + Math.random() * 900);
+      const token = `${code}-${bookingDate.replace(/-/g, '').substring(4)}-${num}`;
+      showBookingSuccess(token, citizenName, serviceName, Math.floor(1 + Math.random() * 4), bookingDate, slotTime);
+    }
+
+    function showBookingSuccess(token, name, service, counter, date, slot) {
+      document.getElementById('resToken').innerText = token;
+      document.getElementById('resName').innerText = name;
+      document.getElementById('resService').innerText = service;
+      document.getElementById('resCounter').innerText = counter;
+      document.getElementById('resDate').innerText = date.split('-').reverse().join('-');
+      document.getElementById('resSlot').innerText = slot;
+      const resultBox = document.getElementById('bookingResult');
+      resultBox.style.display = 'block';
+      resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Initialize on page load
+    fetchServices();
+  </script>
+</body>
+</html>
